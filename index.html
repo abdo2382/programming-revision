@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<script>
+/* ============================================================
+   غيّر من هنا بس. أي رقم أو سعر في الموقع كله بييجي من هنا.
+   ============================================================ */
+const CONFIG = {
+  whatsapp:      "01116259172",  // رقم الواتساب اللي بيستقبل الإيصالات
+  instapay:      "01116259172",  // رقم InstaPay أو عنوانه (زي name@instapay)
+  vodafoneCash:  "",             // رقم محفظة فودافون كاش. فاضي = مش هيظهر في الموقع
+
+  packagePrice:  1600,           // سعر الباكج كله
+  sessionPrice:  150,            // سعر الحصة الواحدة
+  bookletsPrice: 150,            // سعر الملازم لوحدها
+
+  scriptUrl:     ""              // لينك الـ Apps Script (بيخلص بـ /exec). طول ما هو فاضي، البيانات بتوصلك على واتساب بس ومش بتتكتب في الشيت
+};
+/* ===================== آخر حاجة تتغير ===================== */
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مراجعة البرمجة للبكالوريا لغات | م. عبدالرحمن علاء</title>
+<meta name="description" content="12 حصة أونلاين تغطي منهج البرمجة كله لتانية ثانوي بكالوريا لغات، و3 حصص حل شامل بونص لمشتركين الباكج. احجز مكانك.">
+<meta name="theme-color" content="#1f3df0">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="مراجعة البرمجة للبكالوريا لغات | م. عبدالرحمن علاء">
+<meta property="og:description" content="12 حصة أونلاين تغطي المنهج كله، و3 حصص حل شامل بونص لمشتركين الباكج.">
+<meta property="og:url" content="https://abdo2382.github.io/programming-revision/">
+<meta property="og:image" content="https://abdo2382.github.io/programming-revision/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="assets/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="preload" href="assets/cairo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<main id="page">
+
+  <section class="hero">
+    <div class="hero-text">
+      <p class="teacher">م. عبدالرحمن علاء</p>
+      <h1><span>مراجعة البرمجة</span> <span>للبكالوريا لغات</span></h1>
+      <p class="lead">12 حصة أونلاين تغطي المنهج كله، و3 حصص حل شامل بونص لمشتركين الباكج.</p>
+      <a class="key" href="#register">احجز مكانك</a>
+      <a class="resume" href="#done" id="resume" hidden></a>
+    </div>
+    <div class="hero-art">
+      <img class="computer" src="assets/computer.webp" width="1100" height="1232" alt="كمبيوتر ريترو مكتوب على شاشته: المنهج كله في 12 حصة" fetchpriority="high">
+      <img class="disk d2" src="assets/disk-2.webp" width="238" height="262" alt="" >
+      <img class="disk d3" src="assets/disk-3.webp" width="206" height="235" alt="">
+      <img class="disk d4" src="assets/disk-4.webp" width="262" height="265" alt="">
+      <img class="disk d5" src="assets/disk-5.webp" width="237" height="259" alt="">
+      <img class="disk d6" src="assets/disk-6.webp" width="212" height="236" alt="">
+      <img class="disk d7" src="assets/disk-7.webp" width="261" height="253" alt="">
+    </div>
+  </section>
+
+  <section class="prices" id="prices">
+    <div class="side">
+      <h2 data-rise>الأسعار</h2>
+      <div class="units" data-rise style="--d:1">
+        <img src="assets/disk-2.webp" width="238" height="262" alt="" loading="lazy" style="right:2%;top:0;width:46%">
+        <img src="assets/disk-5.webp" width="237" height="259" alt="" loading="lazy" style="left:2%;top:7%;width:45%">
+        <img src="assets/disk-3.webp" width="206" height="235" alt="" loading="lazy" style="right:8%;top:39%;width:40%">
+        <img src="assets/disk-6.webp" width="212" height="236" alt="" loading="lazy" style="left:9%;top:45%;width:41%">
+      </div>
+    </div>
+    <div class="floppies">
+
+      <div class="slot" data-rise><article class="floppy coral">
+        <strong class="best">الأوفر</strong>
+        <div class="label">
+          <h3>الباكج الكامل</h3>
+          <p class="price"><b data-price="package">1600</b> جنيه</p>
+          <ul>
+            <li>12 حصة أونلاين تغطي المنهج كله</li>
+            <li>3 حصص حل شامل بونص</li>
+            <li>الملزمة وملزمة الأسئلة</li>
+          </ul>
+          <p class="saving" id="saving">بدل 1950، بتوفر 350 جنيه.</p>
+          <a class="key" href="#register" data-pick="package">احجز الباكج</a>
+        </div>
+      </article></div>
+
+      <div class="slot" data-rise style="--d:1"><article class="floppy ink">
+        <div class="label">
+          <h3>حصة بحصة</h3>
+          <dl>
+            <div><dt>الحصة الواحدة</dt><dd><b data-price="session">150</b> جنيه</dd></div>
+            <div><dt>الملازم لوحدها</dt><dd><b data-price="booklets">150</b> جنيه</dd></div>
+          </dl>
+          <a class="key" href="#register" data-pick="session">احجز حصة بحصة</a>
+        </div>
+      </article></div>
+
+    </div>
+  </section>
+
+  <section class="register" id="register">
+    <div class="side">
+      <h2 data-rise>احجز مكانك</h2>
+      <img class="one-key" data-rise style="--d:1" src="assets/monitor.webp" width="1000" height="923" alt="" loading="lazy">
+    </div>
+    <form id="form" novalidate>
+      <div class="sheet" data-rise>
+        <div class="field">
+          <label for="name">الاسم</label>
+          <input id="name" name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="name-error">
+          <p class="error" id="name-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="phone">رقم الواتساب</label>
+          <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" dir="ltr" maxlength="20" required aria-describedby="phone-error">
+          <p class="error" id="phone-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="school">المدرسة</label>
+          <input id="school" name="school" type="text" autocomplete="off" maxlength="120" required aria-describedby="school-error">
+          <p class="error" id="school-error" hidden></p>
+        </div>
+
+        <fieldset class="field choices" aria-describedby="choice-error">
+          <legend>اختيارك</legend>
+          <label class="choice"><input type="radio" name="choice" value="package" required>
+            <span class="choice-name">باكج</span><span class="choice-price"></span></label>
+          <label class="choice"><input type="radio" name="choice" value="session">
+            <span class="choice-name">حصة بحصة</span><span class="choice-price"></span></label>
+          <label class="choice"><input type="radio" name="choice" value="sessionBooklets">
+            <span class="choice-name">حصة بحصة + الملازم</span><span class="choice-price"></span></label>
+          <p class="error" id="choice-error" hidden></p>
+        </fieldset>
+
+        <p class="trap" aria-hidden="true"><label>سيب الخانة دي فاضية <input name="website" type="text" tabindex="-1" autocomplete="off"></label></p>
+        <p class="failed" id="failed" role="alert" hidden></p>
+      </div>
+
+      <div class="keyboard" id="keyboard" data-rise>
+        <picture>
+          <source media="(max-width: 899px)" srcset="assets/keyboard-small.webp" width="1120" height="630">
+          <img class="keys" src="assets/keyboard.webp" width="2320" height="930" alt="" loading="lazy">
+        </picture>
+        <img class="pressed" src="assets/keyboard-pressed.webp" width="1000" height="330" alt="" loading="lazy">
+        <button class="space" type="submit" id="submit">احجز مكانك</button>
+      </div>
+    </form>
+  </section>
+
+  <footer>
+    <p class="sign" data-rise>م. عبدالرحمن علاء</p>
+    <p><a id="ask" href="#" target="_blank" rel="noopener">عندك سؤال؟ ابعت على واتساب</a></p>
+  </footer>
+</main>
+
+<main id="done" hidden>
+  <section class="done-top">
+    <img src="assets/registered.webp" width="1100" height="1016" alt="" id="done-art">
+    <div>
+      <h1 id="done-title" tabindex="-1">تم التسجيل</h1>
+      <p class="due"><span>المبلغ المطلوب</span> <b id="due-amount"></b> جنيه</p>
+      <p id="due-note"></p>
+    </div>
+  </section>
+
+  <section class="pay">
+    <h2 id="pay-title">ادفع بأي طريقة</h2>
+    <div class="ways" id="ways">
+      <div class="way" id="way-instapay">
+        <h3>InstaPay</h3>
+        <p class="number" dir="ltr" id="instapay"></p>
+        <button type="button" class="key copy" data-copy="instapay">نسخ</button>
+      </div>
+      <div class="way" id="way-vodafone">
+        <h3>فودافون كاش</h3>
+        <p class="number" dir="ltr" id="vodafone"></p>
+        <button type="button" class="key copy" data-copy="vodafone">نسخ</button>
+      </div>
+    </div>
+    <p class="must-send" id="must-send" hidden>مكانك بيتسجل لما تبعت الإيصال على واتساب.</p>
+    <a class="key whatsapp" id="receipt" href="#" target="_blank" rel="noopener">ابعت الإيصال على واتساب</a>
+    <p class="again"><button type="button" id="again">تسجيل طالب تاني</button></p>
+    <p class="live" role="status" id="copied"></p>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
