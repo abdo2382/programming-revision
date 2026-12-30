@@ -7,9 +7,6 @@
    غيّر من هنا بس. أي رقم أو سعر في الموقع كله بييجي من هنا.
    ============================================================ */
 const CONFIG = {
-  stage:         "free",         // "free" = تسجيل الحصة المجانية بس، والأسعار مش ظاهرة. "offers" = الأسعار والحجز
-  freeWhen:      "",             // ميعاد الحصة المجانية، زي "الجمعة 15 يناير، الساعة 8 بالليل". فاضي = مش هيظهر
-
   whatsapp:      "01116259172",  // رقم الواتساب اللي بيستقبل الإيصالات
   instapay:      "01116259172",  // رقم InstaPay أو عنوانه (زي name@instapay)
   vodafoneCash:  "",             // رقم محفظة فودافون كاش. فاضي = مش هيظهر في الموقع
@@ -23,22 +20,22 @@ const CONFIG = {
 /* ===================== آخر حاجة تتغير ===================== */
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>أول حصة مراجعة برمجة ببلاش | م. عبدالرحمن علاء</title>
-<meta name="description" content="سجل في أول حصة مراجعة برمجة ببلاش، أونلاين لتانية ثانوي بكالوريا لغات مع م. عبدالرحمن علاء.">
+<title>مراجعة البرمجة للبكالوريا لغات | م. عبدالرحمن علاء</title>
+<meta name="description" content="12 حصة أونلاين تغطي منهج البرمجة كله لتانية ثانوي بكالوريا لغات، و3 حصص حل شامل بونص لمشتركين الباكج. احجز مكانك.">
 <meta name="theme-color" content="#1f3df0">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_EG">
-<meta property="og:title" content="أول حصة مراجعة برمجة ببلاش | م. عبدالرحمن علاء">
-<meta property="og:description" content="أونلاين، لتانية ثانوي بكالوريا لغات. سجل واحجز مكانك في الجروب.">
+<meta property="og:title" content="مراجعة البرمجة للبكالوريا لغات | م. عبدالرحمن علاء">
+<meta property="og:description" content="12 حصة أونلاين تغطي المنهج كله، و3 حصص حل شامل بونص لمشتركين الباكج.">
 <meta property="og:url" content="https://abdo2382.github.io/programming-revision/">
-<meta property="og:image" content="https://abdo2382.github.io/programming-revision/assets/share-free.jpg">
+<meta property="og:image" content="https://abdo2382.github.io/programming-revision/assets/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <link rel="icon" href="assets/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/icon.png">
 <link rel="preload" href="assets/cairo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-<script>document.documentElement.classList.add('js', CONFIG.stage === 'free' ? 'stage-free' : 'stage-offers')</script>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 
@@ -47,17 +44,13 @@ const CONFIG = {
   <section class="hero">
     <div class="hero-text">
       <p class="teacher">م. عبدالرحمن علاء</p>
-      <h1 class="only-offers"><span>مراجعة البرمجة</span> <span>للبكالوريا لغات</span></h1>
-      <h1 class="only-free"><span>أول حصة مراجعة</span> <span>برمجة ببلاش</span></h1>
-      <p class="lead only-free">أونلاين، لتانية ثانوي بكالوريا لغات. سجل وادخل جروب الواتساب، وميعاد الحصة ولينكها هينزلوا فيه.</p>
-      <p class="when" id="when" hidden></p>
-      <p class="lead only-offers">12 حصة أونلاين تغطي المنهج كله، و3 حصص حل شامل بونص لمشتركين الباكج.</p>
-      <a class="key" href="#register"><span class="only-offers">احجز مكانك</span><span class="only-free">سجل ببلاش</span></a>
+      <h1><span>مراجعة البرمجة</span> <span>للبكالوريا لغات</span></h1>
+      <p class="lead">12 حصة أونلاين تغطي المنهج كله، و3 حصص حل شامل بونص لمشتركين الباكج.</p>
+      <a class="key" href="#register">احجز مكانك</a>
       <a class="resume" href="#done" id="resume" hidden></a>
     </div>
     <div class="hero-art">
-      <img class="computer" id="hero-pic" width="1100" height="1232" alt="" fetchpriority="high">
-      <script>(pic => { const free = CONFIG.stage === 'free'; pic.src = free ? 'assets/robot.webp' : 'assets/computer.webp'; pic.alt = free ? 'كمبيوتر أصفر صغير بيضحك وعينيه حرف ع' : 'كمبيوتر ريترو مكتوب على شاشته: المنهج كله في 12 حصة'; if (free) { pic.width = 1000; pic.height = 940; } })(document.getElementById('hero-pic'))</script>
+      <img class="computer" src="assets/computer.webp" width="1100" height="1232" alt="كمبيوتر ريترو مكتوب على شاشته: المنهج كله في 12 حصة" fetchpriority="high">
       <img class="disk d2" src="assets/disk-2.webp" width="238" height="262" alt="" >
       <img class="disk d3" src="assets/disk-3.webp" width="206" height="235" alt="">
       <img class="disk d4" src="assets/disk-4.webp" width="262" height="265" alt="">
@@ -67,7 +60,7 @@ const CONFIG = {
     </div>
   </section>
 
-  <section class="prices only-offers" id="prices">
+  <section class="prices" id="prices">
     <div class="side">
       <h2 data-rise>الأسعار</h2>
       <div class="units" data-rise style="--d:1">
@@ -110,7 +103,7 @@ const CONFIG = {
 
   <section class="register" id="register">
     <div class="side">
-      <h2 data-rise><span class="only-offers">احجز مكانك</span><span class="only-free">سجل ببلاش</span></h2>
+      <h2 data-rise>احجز مكانك</h2>
       <img class="one-key" data-rise style="--d:1" src="assets/monitor.webp" width="1000" height="923" alt="" loading="lazy">
     </div>
     <form id="form" novalidate>
@@ -131,7 +124,7 @@ const CONFIG = {
           <p class="error" id="school-error" hidden></p>
         </div>
 
-        <fieldset class="field choices only-offers" aria-describedby="choice-error">
+        <fieldset class="field choices" aria-describedby="choice-error">
           <legend>اختيارك</legend>
           <label class="choice"><input type="radio" name="choice" value="package" required>
             <span class="choice-name">باكج</span><span class="choice-price"></span></label>
@@ -168,18 +161,12 @@ const CONFIG = {
     <img src="assets/registered.webp" width="1100" height="1016" alt="" id="done-art">
     <div>
       <h1 id="done-title" tabindex="-1">تم التسجيل</h1>
-      <p class="joined only-free" id="joined"></p>
-      <p class="due only-offers"><span>المبلغ المطلوب</span> <b id="due-amount"></b> جنيه</p>
-      <p class="only-offers" id="due-note"></p>
+      <p class="due"><span>المبلغ المطلوب</span> <b id="due-amount"></b> جنيه</p>
+      <p id="due-note"></p>
     </div>
   </section>
 
-  <section class="join only-free">
-    <a class="key whatsapp" id="group" href="#" target="_blank" rel="noopener"></a>
-    <p class="again"><button type="button" data-again>تسجيل طالب تاني</button></p>
-  </section>
-
-  <section class="pay only-offers">
+  <section class="pay">
     <h2 id="pay-title">ادفع بأي طريقة</h2>
     <div class="ways" id="ways">
       <div class="way" id="way-instapay">
@@ -195,7 +182,7 @@ const CONFIG = {
     </div>
     <p class="must-send" id="must-send" hidden>مكانك بيتسجل لما تبعت الإيصال على واتساب.</p>
     <a class="key whatsapp" id="receipt" href="#" target="_blank" rel="noopener">ابعت الإيصال على واتساب</a>
-    <p class="again"><button type="button" data-again>تسجيل طالب تاني</button></p>
+    <p class="again"><button type="button" id="again">تسجيل طالب تاني</button></p>
     <p class="live" role="status" id="copied"></p>
   </section>
 </main>

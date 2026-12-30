@@ -158,15 +158,6 @@ footer { background: var(--ink); color: var(--cream); padding: 52px var(--margin
 .sign { font-weight: 1000; font-size: min(10.4vw, 6rem); line-height: 1.3; letter-spacing: -.02em; white-space: nowrap; }
 footer a { font-weight: 800; font-size: var(--m); text-underline-offset: 7px; }
 
-/* ---------- مرحلة الحصة المجانية ومرحلة العروض ---------- */
-.stage-free .only-offers, .stage-offers .only-free { display: none !important; }
-.stage-free .hero h1 { font-size: calc(var(--display) * .9); }
-.stage-free .computer { width: 64%; left: 18%; top: 15%; }
-.when { margin-top: 14px; font-size: var(--m); font-weight: 900; color: var(--yellow); }
-.joined { margin-top: 18px; font-size: var(--m); font-weight: 800; line-height: 1.6; max-width: 30ch; }
-.join { background: var(--cream); padding-block: 34px 64px; }
-.join .whatsapp { margin-top: 0; }
-
 /* ---------- تم التسجيل ---------- */
 .done-top { background: var(--mint); padding-block: 14px 40px; }
 .done-top img { width: 86%; margin-inline: auto; }
