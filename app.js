@@ -4,8 +4,9 @@
   const SAVED = 'revision-registration';
   const $ = id => document.getElementById(id);
   const form = $('form');
+  const FREE = CONFIG.stage === 'free'; // تسجيل الحصة المجانية بس
 
-  const CHOICES = {
+  const CHOICES = FREE ? { free: { name: 'الحصة المجانية', amount: 0 } } : {
     package:         { name: 'باكج', amount: CONFIG.packagePrice, price: `${CONFIG.packagePrice} جنيه`, note: 'الباكج الكامل: 12 حصة، و3 حصص حل شامل، والملزمة، وملزمة الأسئلة.' },
     session:         { name: 'حصة بحصة', amount: CONFIG.sessionPrice, price: `${CONFIG.sessionPrice} جنيه للحصة`, note: `ده سعر أول حصة، وكل حصة بعدها بـ ${CONFIG.sessionPrice} جنيه.` },
     sessionBooklets: { name: 'حصة بحصة + الملازم', amount: CONFIG.sessionPrice + CONFIG.bookletsPrice, price: `${CONFIG.sessionPrice + CONFIG.bookletsPrice} جنيه أول مرة`, note: `أول حصة بـ ${CONFIG.sessionPrice} والملازم بـ ${CONFIG.bookletsPrice}، وكل حصة بعدها بـ ${CONFIG.sessionPrice} جنيه.` },
@@ -17,7 +18,7 @@
   const apart = SESSIONS * CONFIG.sessionPrice + CONFIG.bookletsPrice;
   $('saving').hidden = apart <= CONFIG.packagePrice;
   $('saving').textContent = `بدل ${apart}، بتوفر ${apart - CONFIG.packagePrice} جنيه.`;
-  form.querySelectorAll('.choice').forEach(label => { label.querySelector('.choice-price').textContent = CHOICES[label.querySelector('input').value].price; });
+  if (!FREE) form.querySelectorAll('.choice').forEach(label => { label.querySelector('.choice-price').textContent = CHOICES[label.querySelector('input').value].price; });
 
   // ---------- واتساب ----------
   const digits = text => String(text || '')
@@ -37,7 +38,7 @@
     name:   v => v.trim().length >= 3 ? '' : 'اكتب الاسم.',
     phone:  v => !v.trim() ? 'اكتب رقم الواتساب.' : egyptianMobile(v) ? '' : 'الرقم ده مش مظبوط. اكتب رقم موبايل مصري من 11 رقم، زي 01012345678.',
     school: v => v.trim().length >= 2 ? '' : 'اكتب اسم المدرسة.',
-    choice: v => CHOICES[v] ? '' : 'اختار واحد من التلاتة.',
+    choice: v => FREE || CHOICES[v] ? '' : 'اختار واحد من التلاتة.',
   };
   const show = (field, message) => {
     const box = $(`${field}-error`);
@@ -63,7 +64,7 @@
   }));
 
   // زرار المسافة بينزل وهو بيتداس
-  const keyboard = $('keyboard'), button = $('submit');
+  const keyboard = $('keyboard'), button = $('submit'), LABEL = FREE ? 'سجل ببلاش' : 'احجز مكانك';
   let busy = false;
   const press = down => keyboard.classList.toggle('down', down || busy);
   button.addEventListener('pointerdown', () => press(true));
@@ -73,8 +74,9 @@
     busy = on;
     press(on);
     form.setAttribute('aria-busy', on);
-    button.textContent = on ? 'بنسجّل...' : 'احجز مكانك';
+    button.textContent = on ? 'بنسجّل...' : LABEL;
   };
+  button.textContent = LABEL;
 
   const send = async data => {
     const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 30000);
@@ -82,6 +84,7 @@
       // من غير headers مخصوصة، عشان المتصفح يبعته لجوجل على طول
       const answer = await (await fetch(CONFIG.scriptUrl, { method: 'POST', body: JSON.stringify(data), signal: stop.signal })).json();
       if (!answer.ok) throw new Error(answer.error || 'refused');
+      return answer;
     } finally { clearTimeout(timer); }
   };
 
@@ -92,7 +95,7 @@
     const wrong = Object.keys(RULES).filter(field => !check(field));
     if (wrong.length) { form.querySelector(`[name="${wrong[0]}"]`).focus(); return; }
 
-    const choice = CHOICES[form.elements.choice.value];
+    const key = FREE ? 'free' : form.elements.choice.value, choice = CHOICES[key];
     const data = {
       name: form.elements.name.value.trim().replace(/\s+/g, ' '),
       phone: egyptianMobile(form.elements.phone.value),
@@ -105,8 +108,9 @@
     try {
       // من غير لينك الشيت: مفيش حاجة بتتحفظ، والبيانات كلها بتتبعت مع الإيصال على واتساب
       const inSheet = !!CONFIG.scriptUrl;
-      if (inSheet) await send(data);
-      localStorage.setItem(SAVED, JSON.stringify({ name: data.name, key: form.elements.choice.value, amount: data.amount, inSheet, ...(inSheet ? {} : { phone: data.phone, school: data.school }) }));
+      const answer = inSheet ? await send(data) : {};
+      const group = /^https:\/\/(chat\.)?whatsapp\.com\//.test(answer.group || '') ? answer.group : ''; // اللينك بييجي من الشيت بعد التسجيل بس
+      localStorage.setItem(SAVED, JSON.stringify({ name: data.name, key, amount: data.amount, inSheet, ...(FREE ? { group } : {}), ...(inSheet ? {} : { phone: data.phone, school: data.school }) }));
       form.reset();
       history.pushState(null, '', '#done');
       route();
@@ -136,12 +140,21 @@
     document.documentElement.classList.toggle('is-done', done);
     document.querySelector('meta[name="theme-color"]').content = done ? '#4fcfa6' : '#1f3df0';
     $('resume').hidden = !s;
-    if (s) $('resume').textContent = `كمّل الدفع باسم ${s.name}`;
+    if (s) $('resume').textContent = FREE ? `لينك الجروب، تسجيل ${s.name}` : `كمّل الدفع باسم ${s.name}`;
     if (!done) return;
 
     const choice = CHOICES[s.key];
     $('done-title').textContent = `${s.inSheet ? 'تم التسجيل' : 'فاضل خطوة'} يا ${firstName(s.name)}`;
     $('done-art').src = s.inSheet ? 'assets/registered.webp' : 'assets/monitor.webp'; // "تم التسجيل" أو "فاضل زرار واحد"
+    if (FREE) {
+      const when = CONFIG.freeWhen ? `الحصة ${CONFIG.freeWhen}. ` : '';
+      $('joined').textContent = s.group ? `${when}فاضل تدخل الجروب، لينك الحصة هينزل فيه.` : `${when}ابعتلنا على واتساب وهنبعتلك لينك الجروب.`;
+      $('group').textContent = s.group ? 'ادخل جروب الواتساب' : 'اطلب لينك الجروب';
+      $('group').href = s.group || whatsapp(`السلام عليكم، أنا ${s.name}.\nسجلت في أول حصة مراجعة برمجة المجانية، ومحتاج لينك الجروب.${s.inSheet ? '' : `\nالرقم: ${s.phone}\nالمدرسة: ${s.school}`}`);
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      $('done-title').focus({ preventScroll: true });
+      return;
+    }
     $('must-send').hidden = s.inSheet;
     $('due-amount').textContent = s.amount;
     $('due-note').textContent = choice.note;
@@ -158,10 +171,10 @@
   window.addEventListener('popstate', route);
   window.addEventListener('hashchange', route);
 
-  $('again').addEventListener('click', () => {
+  document.querySelectorAll('[data-again]').forEach(b => b.addEventListener('click', () => {
     localStorage.removeItem(SAVED);
     location.hash = '#register';
-  });
+  }));
 
   // ---------- نسخ الرقم ----------
   const copy = async text => {
@@ -194,5 +207,6 @@
     movers.forEach(el => seen.observe(el));
   } else movers.forEach(el => el.classList.add('in'));
 
+  if (FREE && CONFIG.freeWhen) { $('when').textContent = CONFIG.freeWhen; $('when').hidden = false; }
   route();
 })();
